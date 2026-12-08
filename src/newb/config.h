@@ -65,7 +65,6 @@
 #define NL_END_ZENITH_COL    vec3(0.08,0.001,0.1)
 #define NL_END_HORIZON_COL   vec3(0.6,0.02,0.6)
 
-
 /* Rainbow */
 #define NL_RAINBOW           // [toggle] enable rainbow in sky
 #define NL_RAINBOW_CLEAR 0.0 // 0.3 subtle ~ 1.0 bright during clear weather
@@ -155,5 +154,70 @@
 #define NL_SHOOTING_STAR_PERIOD 6.0 // 0.4 fast ~ 10.0 slow
 #define NL_SHOOTING_STAR_DELAY 64.0 // 20.0 short ~ 100.0 long
 
+/* Galaxy */
+#define NL_GALAXY_STARS 2.0           // [toggle] 0.1 dim - 4.0 bright
+#define NL_GALAXY_VIBRANCE 0.7        // 0.0 white - 1.0 colorful
+#define NL_GALAXY_SPEED 0.03          // 0.0 static - 0.4 fast
+#define NL_GALAXY_DAY_VISIBILITY 0.0  // 0.0 invisible - 1.0 visible
+
+/* Terrain lighting */
+#define NL_GROUND_REFL 0.4             // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
+#define NL_GROUND_RAIN_WETNESS 1.0     // 0.0 no wetness ~ 1.0 fully wet blocks when raining
+#define NL_GROUND_RAIN_PUDDLES 0.7     // 0.0 no puddles ~ 1.0 puddles
+//#define NL_GROUND_AURORA_REFL        // [toggle] aurora reflection on ground
+
+/* Sun/Moon */
+#define NL_SUNMOON_ANGLE 45.0 // [toggle] 0.0 no tilt ~ 90.0 tilt of 90 degrees
+#define NL_SUNMOON_SIZE 1.0   // 0.3 tiny ~ 4.0 massive
+
+/* Fake godrays during sunrise/sunset */
+#define NL_GODRAY 0.8 // [toggle] 0.1 subtle ~ 0.8 strong
+
+/* Sky reflection */
+#define NL_GROUND_REFL_FOG 1.0 // 0.0 no fog ~ 1.0 fog with sky
+
+/* Entity lighting */
+#define NL_ENTITY_BRIGHTNESS     0.65 // 0.1 dark ~ 2.0 bright
+#define NL_ENTITY_EDGE_HIGHLIGHT 0.41 // 0.0 no highlight ~ 1.0 bright highlight
+
+/* Weather particles */
+#define NL_WEATHER_SPECK 0.6         // [toggle] 0.0 vanilla texture ~ 1.0 soft speck
+#define NL_WEATHER_RAIN_SLANT 4.2    // 1.0 minimal ~ 8.0 violent
+#define NL_WEATHER_PARTICLE_SIZE 1.0 // 0.5 tiny ~ 4.0 large
+
+/* Lava effects */
+#define NL_LAVA_NOISE            // [toggle] darken lava in certain regions
+//#define NL_LAVA_NOISE_BUMP 0.2 // [toggle] 0.1 subtle ~ 0.8 massive waves
+#define NL_LAVA_NOISE_SPEED 0.2  // 0.0 static ~ 0.8 fast
+
+/*
+  NEWB SHADER SUBPACK CONFIG
+  This part contains custom configuration options for each subpack.
+*/
+
+#ifdef NO_WAVE_NO_FOG
+  #define NO_WAVE
+  #define NO_FOG
+#endif
+
+#ifdef NO_FOG
+  #undef NL_FOG
+#endif
+
+#ifdef NO_WAVE
+  #undef NL_PLANTS_WAVE
+  #undef NL_LANTERN_WAVE
+  #undef NL_UNDERWATER_WAVE
+  #undef NL_WATER_WAVE
+  #undef NL_RAIN_MIST_OPACITY
+#endif
+
+#ifdef CHUNK_ANIM
+  #define NL_CHUNK_LOAD_ANIM 100.0
+#endif
+
+#ifdef ROUNDED_CLOUDS
+  #undef NL_CLOUD_TYPE
+  #define NL_CLOUD_TYPE 2
 #endif
 
